@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="KZ Add-ins — fast, efficient and easy-to-use Revit add-ins for MEP technical office work, by Eng. Karim Zakarya. Download Link Inspector free." />
+<meta name="description" content="KZ Add-ins — fast, efficient and easy-to-use Revit add-ins for MEP technical office work, by Eng. Karim Zakarya. Download Link Inspector and ElbowMeter free." />
 <link rel="icon" href="data:," />
 <title>KZ Add-ins — Revit Add-ins for MEP &amp; BIM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -185,6 +185,11 @@
           <h3>Link Inspector</h3>
         </span>
       </button>
+      <button type="button" class="tool-card" id="open-elbowmeter" aria-haspopup="dialog" aria-label="ElbowMeter — view details and download">
+        <span class="card-body">
+          <h3>ElbowMeter</h3>
+        </span>
+      </button>
     </div>
   </section>
 
@@ -288,19 +293,84 @@
   </div>
 </dialog>
 
+<dialog class="detail" id="elbowmeter-detail" aria-labelledby="em-title">
+  <div class="detail-scroll">
+    <div class="detail-photo">
+      <button type="button" class="btn-close" id="close-elbowmeter" aria-label="Close details">✕</button>
+    </div>
+    <div class="detail-body">
+      <h2 id="em-title">ElbowMeter</h2>
+      <p class="tagline">Measure the centreline arc length of any elbow — pick it in the model, or type the tangent length and angle.</p>
+      <span class="ver">Version 1.0.0 — Latest release</span>
+
+      <div class="meta-row">
+        <div class="meta-cell"><small>Version</small><b>1.0.0</b></div>
+        <div class="meta-cell"><small>File size</small><b>355 KB</b></div>
+        <div class="meta-cell"><small>Compatible with</small><b>Revit 2022 – 2027</b></div>
+        <div class="meta-cell"><small>File type</small><b>MSI installer</b></div>
+      </div>
+
+      <h3>What it does</h3>
+      <div class="two-col">
+        <div class="feat">
+          <h4>Pick an elbow</h4>
+          <p>Click the button and pick elbows one by one in the model. Each pick shows the centreline arc length right away.</p>
+          <ul>
+            <li>Tangent length T, elbow angle, and bend radius R shown with it</li>
+            <li>Keep picking as many elbows as you need — Esc to finish</li>
+          </ul>
+        </div>
+        <div class="feat">
+          <h4>Calculator</h4>
+          <p>No model needed: type the tangent length T and the elbow angle, and get the centreline arc length instantly.</p>
+          <ul>
+            <li>Works from a catalogue drawing or a PDF dimension</li>
+            <li>Same result window, with the diagram explaining T, angle, and R</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Install in 3 steps</h3>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><b>Download the file</b><p>Click the download button below to get <span class="mono" style="font-size:.9em">ElbowMeter-Setup-1.0.0.msi</span> (355 KB).</p></div>
+        <div class="step"><div class="num">2</div><b>Close Revit</b><p>Make sure Revit is fully closed before running the installer, so the add-in registers correctly.</p></div>
+        <div class="step"><div class="num">3</div><b>Run it &amp; open Revit</b><p>Run the MSI, finish the setup, then open Revit — ElbowMeter sits on the <span class="mono" style="font-size:.9em">KZ-ADDINS</span> tab, ready.</p></div>
+      </div>
+
+      <h3>Requirements &amp; notes</h3>
+      <ul class="req">
+        <li><span class="tick">✓</span><span><b>Revit 2022 to 2027</b> <span class="dim">— one installer works across all of these versions.</span></span></li>
+        <li><span class="tick">✓</span><span><b>No admin rights needed</b> <span class="dim">— installs per user, on your own machine.</span></span></li>
+        <li><span class="tick">✓</span><span><b>Updating</b> <span class="dim">— install the new version right over the old one; no need to uninstall first.</span></span></li>
+      </ul>
+
+      <div class="dl-row">
+        <a class="btn-download" href="ElbowMeter-Setup-1.0.0.msi" download>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0l-4.2-4.2M12 14l4.2-4.2M4 19h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download ElbowMeter
+        </a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <script>
   (function () {
-    var dialog = document.getElementById('link-inspector-detail');
-    var openBtn = document.getElementById('open-link-inspector');
-    var closeBtn = document.getElementById('close-detail');
-    openBtn.addEventListener('click', function () {
-      if (typeof dialog.showModal === 'function') { dialog.showModal(); }
-      else { dialog.setAttribute('open', ''); }
-    });
-    closeBtn.addEventListener('click', function () { dialog.close(); });
-    dialog.addEventListener('click', function (e) {
-      if (e.target === dialog) { dialog.close(); }
-    });
+    function wire(dialogId, openId, closeId) {
+      var dialog = document.getElementById(dialogId);
+      var openBtn = document.getElementById(openId);
+      var closeBtn = document.getElementById(closeId);
+      openBtn.addEventListener('click', function () {
+        if (typeof dialog.showModal === 'function') { dialog.showModal(); }
+        else { dialog.setAttribute('open', ''); }
+      });
+      closeBtn.addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) { dialog.close(); }
+      });
+    }
+    wire('link-inspector-detail', 'open-link-inspector', 'close-detail');
+    wire('elbowmeter-detail', 'open-elbowmeter', 'close-elbowmeter');
   })();
 </script>
 </body>
